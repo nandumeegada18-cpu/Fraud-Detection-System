@@ -1,0 +1,27 @@
+# =====================================================
+# PROJECT 5: Credit Card Fraud Detection
+# =====================================================
+
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+
+data = pd.DataFrame({
+    "amount":[100,2000,150,5000,120,7000,300],
+    "location":[1,0,1,0,1,0,1],
+    "time":[1,0,1,0,1,0,1],
+    "fraud":[0,1,0,1,0,1,0]
+})
+
+X = data.drop("fraud",axis=1)
+y = data["fraud"]
+
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.3)
+
+model = RandomForestClassifier()
+model.fit(X_train,y_train)
+
+pred = model.predict(X_test)
+
+print(classification_report(y_test,pred))
